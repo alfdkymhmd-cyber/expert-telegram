@@ -34,6 +34,13 @@ jobs:
           npx cap add android
           npx cap copy android
 
+      - name: Apply custom app icon
+        if: hashFiles('icon.png') != ''
+        run: |
+          mkdir -p assets
+          cp icon.png assets/icon.png
+          npx --yes @capacitor/assets generate --android --iconBackgroundColor '#0b3d30'
+
       - name: Build Debug APK
         run: |
           chmod +x android/gradlew
